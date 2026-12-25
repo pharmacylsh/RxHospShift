@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Rx Lerdsin Shift</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#134e4a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Rx Lerdsin">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+  html, body { margin: 0; height: 100%; background: #134e4a; overflow: hidden; font-family: system-ui, sans-serif; }
+  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; }
+  #msg { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 24px; color: #ccfbf1; text-align: center; }
+  #msg img { width: 96px; height: 96px; border-radius: 22px; }
+</style>
+</head>
+<body>
+<div id="msg"><img src="icon-192.png" alt=""><div id="txt">กำลังเปิด Rx Lerdsin Shift…</div></div>
+<script>
+  // วางลิงก์เว็บแอป (ลงท้ายด้วย /exec) ระหว่างเครื่องหมายคำพูด แล้วบันทึก
+  var APP_URL = 'https://script.google.com/macros/s/AKfycbzLPE5Mk49JcOPBp2CsfD6zS02uFwg4UudxxKney7kU4LjebnMc9VjMuFgyRIaKE7h3/exec';
+
+  if (/^https:\/\/script\.google\.com\/.+\/exec$/.test(APP_URL.trim())) {
+    var f = document.createElement('iframe');
+    f.src = APP_URL.trim();
+    f.title = 'Rx Lerdsin Shift';
+    f.allow = 'clipboard-write';
+    document.body.appendChild(f);
+  } else {
+    document.getElementById('txt').textContent = 'ยังไม่ได้ใส่ลิงก์ /exec ในไฟล์ index.html';
+  }
+</script>
+</body>
+</html>
