@@ -25,8 +25,28 @@
   // วางลิงก์เว็บแอป (ลงท้ายด้วย /exec) ระหว่างเครื่องหมายคำพูด แล้วบันทึก
   var APP_URL = 'https://script.google.com/macros/s/AKfycbzLPE5Mk49JcOPBp2CsfD6zS02uFwg4UudxxKney7kU4LjebnMc9VjMuFgyRIaKE7h3/exec';
 
-  if (/^https:\/\/script\.google\.com\/.+\/exec$/.test(APP_URL.trim())) {
-    var f = document.createElement('iframe');
+  // เก็บการล็อกอินไว้ที่หน้านี้ เพราะ iPhone ลบข้อมูลของแอปที่อยู่ในกรอบเมื่อปิดแอป (เก็บเฉพาะโทเค็น ไม่เก็บรหัสผ่าน)
+  var KEY = 'rx_shift_token', f = null;
+  // รับเฉพาะข้อความจากแอปที่อยู่ในกรอบของเรา และต้องมาจากเซิร์ฟเวอร์ของ Google เท่านั้น
+  function fromApp(e) {
+    if (!f || !/^https:\/\/([\w-]+\.googleusercontent\.com|script\.google\.com)$/.test(e.origin)) return false;
+    var w = e.source;
+    for (var i = 0; w && i < 6; i++) { if (w === f.contentWindow) return true; if (w === w.parent) return false; w = w.parent; }
+    return false;
+  }
+  window.addEventListener('message', function (e) {
+    var d = e.data;
+    if (!d || d.rx !== 1 || !fromApp(e)) return;
+    try {
+      if (d.op === 'get') e.source.postMessage({ rx: 1, op: 'token', token: localStorage.getItem(KEY) || '' }, e.origin);
+      else if (d.op === 'set') { if (typeof d.token === 'string' && d.token && d.token.length < 300) localStorage.setItem(KEY, d.token); else localStorage.removeItem(KEY); }
+    } catch (err) { }
+  });
+
+  if (window.top !== window.self) {
+    document.getElementById('txt').textContent = 'กรุณาเปิดหน้านี้โดยตรง';
+  } else if (/^https:\/\/script\.google\.com\/.+\/exec$/.test(APP_URL.trim())) {
+    f = document.createElement('iframe');
     f.src = APP_URL.trim();
     f.title = 'Rx Lerdsin Shift';
     f.allow = 'clipboard-write';
